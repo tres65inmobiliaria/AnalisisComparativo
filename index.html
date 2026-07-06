@@ -672,6 +672,12 @@
     document.getElementById('conf-overlay').style.display = 'none';
     sessionStorage.setItem('conf_dismissed','1');
   }
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!sessionStorage.getItem('conf_dismissed')) {
+      document.getElementById('conf-overlay').style.display = 'flex';
+    }
+  });
+  }
 
   function switchTab(id, btn) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
